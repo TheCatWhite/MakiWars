@@ -39,6 +39,49 @@ export function createHud(scene, title, subtitle, maxHearts) {
   return hearts
 }
 
+export function createGuideButton(scene, lines) {
+  const guideButton = scene.add.text(704, 82, 'GUIDE', {
+    fontSize: '14px',
+    fill: '#ffffff',
+    backgroundColor: '#cc7722',
+    padding: { x: 12, y: 7 },
+    fontFamily: 'Georgia'
+  }).setInteractive().setDepth(10)
+
+  let panel = null
+  guideButton.on('pointerdown', () => {
+    if (panel) {
+      panel.destroy(true)
+      panel = null
+      return
+    }
+
+    panel = scene.add.container(400, 315).setDepth(30)
+    panel.add(scene.add.rectangle(0, 0, 600, 250, 0x102820, 0.94))
+    panel.add(scene.add.rectangle(0, 0, 570, 220, 0x000000, 0).setStrokeStyle(2, 0xcc7722))
+    panel.add(scene.add.text(-250, -92, 'Guide', {
+      fontSize: '28px',
+      fill: '#cc7722',
+      fontFamily: 'Georgia',
+      fontStyle: 'bold'
+    }))
+    panel.add(scene.add.text(-250, -42, lines.join('\n'), {
+      fontSize: '19px',
+      fill: '#f4ead2',
+      fontFamily: 'Georgia',
+      lineSpacing: 10,
+      wordWrap: { width: 500 }
+    }))
+    panel.add(scene.add.text(-250, 88, 'Clique GUIDE pour fermer.', {
+      fontSize: '15px',
+      fill: '#50c878',
+      fontFamily: 'Georgia'
+    }))
+  })
+
+  return guideButton
+}
+
 export function updateHearts(hearts, health) {
   hearts.forEach((heart, index) => {
     heart.setTexture(index < health ? 'heart_full' : 'heart_empty')
@@ -94,11 +137,6 @@ export function drawTsingyMap(scene) {
   mountain.fillStyle(0x565a55, 0.45)
   mountain.fillTriangle(412, 160, 510, 585, 730, 585)
   mountain.setDepth(-3)
-
-  drawCliffLedge(scene, 175, 488, 180)
-  drawCliffLedge(scene, 305, 382, 210)
-  drawCliffLedge(scene, 482, 254, 205)
-  drawCliffLedge(scene, 615, 164, 150)
 
   scene.add.circle(656, 132, 42, 0x50c878, 0.1).setDepth(-1)
 }
@@ -216,25 +254,29 @@ function createChameleon(scene) {
   if (scene.textures.exists('cham_placeholder')) return
 
   const g = scene.add.graphics()
-  g.fillStyle(0x1f6f43, 1)
-  g.fillRoundedRect(8, 18, 48, 24, 11)
-  g.fillStyle(0x2e8b57, 1)
-  g.fillCircle(52, 25, 14)
-  g.fillStyle(0x50c878, 1)
-  g.fillTriangle(15, 18, 28, 5, 42, 18)
-  g.fillTriangle(32, 18, 43, 8, 54, 20)
-  g.lineStyle(4, 0x50c878, 1)
-  g.strokeCircle(10, 30, 10)
-  g.lineStyle(3, 0xf4ead2, 1)
-  g.lineBetween(18, 31, 48, 31)
+  g.fillStyle(0x2d7a45, 1)
+  g.fillRoundedRect(14, 22, 54, 24, 12)
+  g.fillStyle(0x3fa65b, 1)
+  g.fillCircle(64, 26, 15)
+  g.fillStyle(0x7fc96f, 1)
+  g.fillTriangle(18, 22, 25, 10, 32, 22)
+  g.fillTriangle(30, 22, 38, 8, 46, 22)
+  g.fillTriangle(43, 22, 52, 11, 60, 23)
+  g.lineStyle(5, 0x2d7a45, 1)
+  g.strokeCircle(12, 34, 11)
+  g.lineStyle(2, 0xf4ead2, 0.65)
+  g.lineBetween(24, 32, 58, 32)
+  g.lineBetween(28, 38, 54, 38)
   g.fillStyle(0xf4ead2, 1)
-  g.fillCircle(56, 20, 5)
+  g.fillCircle(68, 20, 5)
   g.fillStyle(0x1d1d1d, 1)
-  g.fillCircle(57, 20, 2)
+  g.fillCircle(69, 20, 2)
+  g.lineStyle(3, 0x2d7a45, 1)
+  g.lineBetween(66, 31, 88, 34)
   g.fillStyle(0xcc7722, 1)
-  g.fillRect(24, 40, 5, 7)
-  g.fillRect(43, 40, 5, 7)
-  g.generateTexture('cham_placeholder', 72, 52)
+  g.fillRect(28, 44, 5, 9)
+  g.fillRect(52, 44, 5, 9)
+  g.generateTexture('cham_placeholder', 92, 58)
   g.destroy()
 }
 

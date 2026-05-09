@@ -2,6 +2,7 @@ import { Scene, manager } from '@tialops/maki'
 import Phaser from 'phaser'
 import {
   createCommonTextures,
+  createGuideButton,
   createHud,
   drawTsingyMap,
   keepKotoTexture,
@@ -47,6 +48,11 @@ export default class TsingyScene extends Scene {
       this.kotoHealth
     )
     this.statusText = this.add.text(20, 86, "Cameleons: 0/2 | Sommet ferme", { fontSize: '15px', fill: '#50c878' }).setDepth(9)
+    createGuideButton(this, [
+      'Fleches : deplacer Koto sur le pic.',
+      'ESPACE : attaquer avec le baton.',
+      'Objectif : battre les 2 cameleons, puis monter vers le sommet.'
+    ])
 
     this.input.keyboard.on('keydown-SPACE', () => {
       this.attack()
@@ -75,7 +81,7 @@ export default class TsingyScene extends Scene {
     if (!cham.texture.key || cham.texture.key === '__MISSING') {
         cham.setTexture('cham_placeholder')
     }
-    cham.setSize(42, 24)
+    cham.setSize(50, 26)
     cham.setDepth(3)
     cham.refreshBody()
   }

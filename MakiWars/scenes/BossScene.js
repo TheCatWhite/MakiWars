@@ -2,6 +2,7 @@ import { Scene, manager } from '@tialops/maki'
 import Phaser from 'phaser'
 import {
   createCommonTextures,
+  createGuideButton,
   createHud,
   drawBossMap,
   keepKotoTexture,
@@ -70,6 +71,11 @@ export default class BossScene extends Scene {
       this.kotoHealth
     )
     this.statusText = this.add.text(20, 86, this.getStatus(), { fontSize: '15px', fill: '#50c878' }).setDepth(9)
+    createGuideButton(this, [
+      'Fleches : esquiver les charges du Chef Fossa.',
+      'ESPACE : attaquer quand Koto est assez proche.',
+      'Objectif : retirer 5 vies au boss, puis ramasser la Graine de Vie.'
+    ])
   }
 
   update() {

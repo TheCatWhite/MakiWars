@@ -2,6 +2,7 @@ import { Scene, manager } from '@tialops/maki'
 import Phaser from 'phaser'
 import {
   createCommonTextures,
+  createGuideButton,
   createHud,
   drawBaobabMap,
   keepKotoTexture,
@@ -56,6 +57,11 @@ export default class BaobabScene extends Scene {
       this.kotoHealth
     )
     this.healthText = this.add.text(20, 86, this.getStatus(), { fontSize: '15px', fill: '#50c878' }).setDepth(9)
+    createGuideButton(this, [
+      'Fleches : deplacer Koto autour du Baobab.',
+      'ESPACE : attaquer les Fossas proches.',
+      'Objectif : empecher les Fossas de detruire l Arbre sacre.'
+    ])
 
     // Fossas (Enemies)
     this.fossas = this.physics.add.group()

@@ -33,28 +33,28 @@ export default class StoryScene extends Scene {
       {
         title: 'Les Graines de Vie',
         body: [
-          'Depuis des siecles, les tribus de lemuriens de Madagascar protegent les Graines de Vie,',
-          'des reliques cachees au sommet des Baobabs sacres.',
-          'Tant que leur lumiere veille sur l ile, les forets respirent, les saisons dansent,',
+          'Depuis des siècles, les tribus de lémuriens de Madagascar protègent les Graines de Vie,',
+          'des reliques cachées au sommet des Baobabs sacrés.',
+          'Tant que leur lumière veille sur notre île, les forêts respirent, les saisons dansent,',
           'et les villages vivent en harmonie.'
         ]
       },
       {
-        title: 'L Ombre Des Fossa-Garous',
+        title: "L'Ombre Des Fossa-Garous",
         body: [
           'Mais une nuit, les Fossa-Garous volent les graines pour plonger Madagascar',
-          'dans un hiver eternel.',
-          'Le village de Koto tombe sous l attaque. Le jeune Maki Catta, maladroit mais courageux,',
-          'se releve seul avec son baton de bois de rose.'
+          'dans un hiver éternel.',
+          'Le village de Koto tombe sous l’attaque. Le jeune Maki Catta, maladroit mais courageux,',
+          'se relève seul avec son bâton de bois de rose.'
         ]
       },
       {
-        title: 'La Quete De Koto',
+        title: 'La Quête De Koto',
         body: [
-          'Traverse les Tsingy, protege l Allee des Baobabs, puis affronte le Chef Fossa',
+          'Traverse les Tsingy, protège l’Allée des Baobabs, puis affronte le Chef Fossa',
           'au Pic Boby.',
-          'Ton but : recuperer la Graine de Vie et sauver les forets de Madagascar.',
-          'Fleches pour bouger, ESPACE pour attaquer.'
+          'Ton but : récupérer la Graine de Vie et sauver les forêts de Madagascar.',
+          'Flèches pour bouger, ESPACE pour attaquer.'
         ]
       }
     ]
